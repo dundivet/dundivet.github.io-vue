@@ -2,119 +2,100 @@
 import { computed } from 'vue'
 import { content, links } from './content.js'
 import { useLocale } from './useLocale.js'
-import CareerPipeline from './components/CareerPipeline.vue'
 
 const { locale, supported } = useLocale()
 const t = computed(() => content[locale.value])
+const year = new Date().getFullYear()
 </script>
 
 <template>
   <a class="skip" href="#main">{{ t.skip }}</a>
 
-  <header class="hero">
-    <div class="wrap">
-      <nav class="topbar" aria-label="Primary">
-        <a class="brand" href="#top">dundivet</a>
-        <ul class="navlinks">
-          <li><a href="#work">{{ t.nav.work }}</a></li>
-          <li><a href="#stack">{{ t.nav.stack }}</a></li>
-          <li><a href="#career">{{ t.nav.career }}</a></li>
-          <li><a href="#contact">{{ t.nav.contact }}</a></li>
-        </ul>
-        <div class="lang" role="group" aria-label="Language / Idioma">
-          <button
-            v-for="code in supported"
-            :key="code"
-            type="button"
-            :aria-pressed="locale === code"
-            :title="content[code].langName"
-            @click="locale = code"
-          >
-            {{ code.toUpperCase() }}
-          </button>
-        </div>
-      </nav>
+  <div class="sheet">
+    <nav class="lang" aria-label="Language / Idioma">
+      <template v-for="(code, index) in supported" :key="code">
+        <span v-if="index" aria-hidden="true">/</span>
+        <button type="button" :aria-pressed="locale === code" :lang="code" @click="locale = code">
+          {{ content[code].langName }}
+        </button>
+      </template>
+    </nav>
 
-      <div id="top" class="intro">
-        <div class="who">
-          <img src="/img/profile.jpg" :alt="t.photoAlt" width="72" height="72" />
-          <p>
-            <strong>Carlos J. Infante Ramos</strong>
-            <span>{{ t.role }}</span>
-          </p>
-        </div>
-        <h1>{{ t.headline }}</h1>
-        <p class="lede">{{ t.lede }}</p>
+    <header class="title-page">
+      <div class="frame">
+        <img class="portrait" src="/img/profile.jpg" :alt="t.photoAlt" width="132" height="168" />
+        <h1>Carlos J. <span>Infante Ramos</span></h1>
+        <div class="ornament" aria-hidden="true"><i></i></div>
+        <p class="role">{{ t.role }}</p>
         <p class="place">{{ t.place }}</p>
-        <ul class="actions">
-          <li><a class="primary" :href="`mailto:${links.email}`">{{ t.contact.emailLabel }}</a></li>
-          <li><a :href="links.linkedin" rel="me noopener">LinkedIn</a></li>
-          <li><a :href="links.github" rel="me noopener">GitHub</a></li>
-          <li><a :href="links.codersrank" rel="me noopener">CodersRank</a></li>
-        </ul>
+        <p class="since">{{ t.since }}</p>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main id="main">
-    <section id="work" class="band">
-      <div class="wrap">
-        <h2>{{ t.work.title }}</h2>
-        <dl class="work">
-          <div v-for="item in t.work.items" :key="item.term" class="row">
-            <dt>{{ item.term }}</dt>
-            <dd>{{ item.text }}</dd>
+    <main id="main">
+      <section class="letter" aria-labelledby="hello">
+        <h2 id="hello">{{ t.letter.greeting }}</h2>
+        <p v-for="paragraph in t.letter.paragraphs" :key="paragraph">{{ paragraph }}</p>
+        <p class="signature">{{ t.letter.signature }}</p>
+      </section>
+
+      <section aria-labelledby="work">
+        <h2 id="work">{{ t.work.title }}</h2>
+        <p v-for="item in t.work.items" :key="item.term" class="entry">
+          <strong>{{ item.term }}</strong> {{ item.text }}
+        </p>
+      </section>
+
+      <section aria-labelledby="tools">
+        <h2 id="tools">{{ t.tools.title }}</h2>
+        <dl class="bench">
+          <div v-for="row in t.tools.rows" :key="row[0]">
+            <dt>{{ row[0] }}</dt>
+            <dd>{{ row[1] }}</dd>
           </div>
         </dl>
-      </div>
-    </section>
+      </section>
 
-    <section id="stack" class="band tinted">
-      <div class="wrap">
-        <h2>{{ t.stack.title }}</h2>
-        <div class="stack">
-          <div v-for="(group, index) in t.stack.groups" :key="group">
-            <h3>{{ group }}</h3>
-            <ul>
-              <li v-for="tool in t.stackItems[index]" :key="tool">{{ tool }}</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+      <section class="wide" aria-labelledby="career">
+        <h2 id="career">{{ t.career.title }}</h2>
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th v-for="column in t.career.columns" :key="column" scope="col">{{ column }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="row in t.career.rows" :key="row[0]">
+              <td class="years">{{ row[0] }}</td>
+              <th scope="row">{{ row[1] }}</th>
+              <td>{{ row[2] }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-    <section id="career" class="band">
-      <div class="wrap">
-        <h2>{{ t.career.title }}</h2>
-        <p class="note">{{ t.career.note }}</p>
-        <CareerPipeline
-          :stages="t.career.stages"
-          :current-label="t.career.current"
-          :done-label="t.career.done"
-        />
+      <section aria-labelledby="studies">
+        <h2 id="studies">{{ t.studies.title }}</h2>
+        <p v-for="line in t.studies.lines" :key="line" class="entry">{{ line }}</p>
+      </section>
 
-        <h2 class="second">{{ t.education.title }}</h2>
-        <dl class="work">
-          <div v-for="item in t.education.items" :key="item.name" class="row">
-            <dt>{{ item.name }}</dt>
-            <dd>{{ item.detail }}</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-  </main>
+      <section class="contact" aria-labelledby="contact">
+        <div class="ornament" aria-hidden="true"><i></i></div>
+        <h2 id="contact">{{ t.contact.title }}</h2>
+        <p>{{ t.contact.text }}</p>
+        <p class="mail"><a :href="`mailto:${links.email}`">{{ links.email }}</a></p>
+        <p class="elsewhere">
+          {{ t.contact.elsewhere }}:
+          <a :href="links.linkedin" rel="me noopener">LinkedIn</a>,
+          <a :href="links.github" rel="me noopener">GitHub</a>,
+          <a :href="links.codersrank" rel="me noopener">CodersRank</a>.
+        </p>
+      </section>
+    </main>
 
-  <footer id="contact" class="contact">
-    <div class="wrap">
-      <h2>{{ t.contact.title }}</h2>
-      <p>{{ t.contact.text }}</p>
-      <p class="mail"><a :href="`mailto:${links.email}`">{{ links.email }}</a></p>
-      <ul class="actions">
-        <li><a :href="links.linkedin" rel="me noopener">LinkedIn</a></li>
-        <li><a :href="links.github" rel="me noopener">GitHub</a></li>
-        <li><a :href="links.codersrank" rel="me noopener">CodersRank</a></li>
-      </ul>
-      <p class="fine">© {{ new Date().getFullYear() }} Carlos J. Infante Ramos. {{ t.footer }}</p>
-    </div>
-  </footer>
+    <footer class="colophon">
+      <p>{{ t.colophon }}</p>
+      <p>Carlos J. Infante Ramos, {{ year }}.</p>
+    </footer>
+  </div>
 </template>
