@@ -89,8 +89,14 @@ export const content = {
       text: 'Email is the surest way to find me.',
       elsewhere: 'Elsewhere',
     },
-    colophon: 'Built with Vue 3 and Vite. Set in VT323, Michroma and IBM Plex.',
-    screen: { ready: 'Ready.', language: 'Language' },
+    colophon: 'Built with Vue 3 and Vite. Set in Archivo and IBM Plex Mono.',
+    language: 'Language',
+    card: {
+      text: 'CARLOS J. INFANTE RAMOS  TECH LEAD & SOFTWARE ENGINEER',
+      caption: 'The holes are not decoration. They spell my name and my trade in Hollerith code, the way an 80-column card would.',
+      alt: 'An 80-column punch card punched with: Carlos J. Infante Ramos, Tech Lead and software engineer.',
+    },
+    flow: { start: 'Start, 2011', now: 'Today' },
   },
 
   es: {
@@ -174,7 +180,13 @@ export const content = {
       text: 'El correo es la forma más segura de encontrarme.',
       elsewhere: 'También en',
     },
-    colophon: 'Hecho con Vue 3 y Vite. Compuesto en VT323, Michroma e IBM Plex.',
-    screen: { ready: 'Listo.', language: 'Idioma' },
+    colophon: 'Hecho con Vue 3 y Vite. Compuesto en Archivo e IBM Plex Mono.',
+    language: 'Idioma',
+    card: {
+      text: 'CARLOS J. INFANTE RAMOS  TECH LEAD E INGENIERO DE SOFTWARE',
+      caption: 'Los agujeros no son adorno. Deletrean mi nombre y mi oficio en código Hollerith, como lo haría una tarjeta de 80 columnas.',
+      alt: 'Una tarjeta perforada de 80 columnas que dice: Carlos J. Infante Ramos, Tech Lead e ingeniero de software.',
+    },
+    flow: { start: 'Inicio, 2011', now: 'Hoy' },
   },
 }
