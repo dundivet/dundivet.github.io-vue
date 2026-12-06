@@ -27,17 +27,30 @@ export const content = {
     },
     work: {
       title: 'What I spend my days on',
+      intro: 'The systems I work on are for HR, payroll and access control. The work itself is software engineering, and it looks like this.',
       items: [
         {
-          term: 'Payroll and HR.',
-          text: 'Time and attendance, shifts, payroll runs and employee records, running for several companies on PHP and Symfony.',
+          term: 'Planning and design.',
+          text: 'Backlog, specs and the technical design behind them: the data model, where one module ends and the next begins, and what “done” means for developers and QA.',
+        },
+        {
+          term: 'Writing code.',
+          text: 'Backend first, in PHP and Symfony: business rules, APIs, queries and database migrations, and the long tail of fixes that only real users find.',
         },
         {
           term: 'Old code, made current.',
-          text: 'Symfony and PHP upgrades, done with integration and end-to-end tests in place first, so nothing breaks quietly.',
+          text: 'Framework and language upgrades on systems that cannot stop, done with the tests in place first so nothing breaks quietly.',
         },
         {
-          term: 'Getting it shipped.',
+          term: 'Tests and code quality.',
+          text: 'Unit, integration and end-to-end suites, static analysis and automated refactoring, so a change can be trusted before it is merged.',
+        },
+        {
+          term: 'Review and releases.',
+          text: 'I review merge requests, keep the branches for each client in order, write the changelog and ship the version.',
+        },
+        {
+          term: 'Pipelines and infrastructure.',
           text: 'GitLab pipelines, our own runners, Docker images I patch myself, backups, and the databases underneath it all.',
         },
         {
@@ -47,10 +60,6 @@ export const content = {
         {
           term: 'Working with agents.',
           text: 'Coding agents on existing repositories, with shared context files and reusable skills, and automation with n8n and MCP.',
-        },
-        {
-          term: 'The team.',
-          text: 'Backlog, specs, test plans, code review and releases, alongside team leaders, developers and QA.',
         },
       ],
     },
@@ -118,17 +127,30 @@ export const content = {
     },
     work: {
       title: 'En qué se me van los días',
+      intro: 'Los sistemas en los que trabajo son de recursos humanos, planillas y control de acceso. El trabajo en sí es ingeniería de software, y se ve así.',
       items: [
         {
-          term: 'Planillas y recursos humanos.',
-          text: 'Asistencia, turnos, planillas y expedientes de empleados, funcionando en varias empresas sobre PHP y Symfony.',
+          term: 'Planificación y diseño.',
+          text: 'Backlog, especificaciones y el diseño técnico que hay detrás: el modelo de datos, dónde termina un módulo y empieza el siguiente, y qué significa «terminado» para desarrolladores y QA.',
+        },
+        {
+          term: 'Escribir código.',
+          text: 'Sobre todo backend, en PHP y Symfony: reglas de negocio, APIs, consultas y migraciones de base de datos, y la larga cola de correcciones que solo encuentran los usuarios reales.',
         },
         {
           term: 'Código viejo, puesto al día.',
-          text: 'Migraciones de Symfony y PHP, con las pruebas de integración y de extremo a extremo listas antes, para que nada se rompa en silencio.',
+          text: 'Migraciones de framework y de lenguaje en sistemas que no pueden detenerse, con las pruebas listas antes para que nada se rompa en silencio.',
         },
         {
-          term: 'Llevarlo a producción.',
+          term: 'Pruebas y calidad del código.',
+          text: 'Suites unitarias, de integración y de extremo a extremo, análisis estático y refactorización automatizada, para poder confiar en un cambio antes de fusionarlo.',
+        },
+        {
+          term: 'Revisión y versiones.',
+          text: 'Reviso merge requests, mantengo en orden las ramas de cada cliente, escribo el changelog y publico la versión.',
+        },
+        {
+          term: 'Pipelines e infraestructura.',
           text: 'Pipelines de GitLab, runners propios, imágenes Docker que parcheo yo mismo, respaldos y las bases de datos que hay debajo.',
         },
         {
@@ -138,10 +160,6 @@ export const content = {
         {
           term: 'Trabajar con agentes.',
           text: 'Agentes de código sobre repositorios existentes, con archivos de contexto compartidos y skills reutilizables, y automatización con n8n y MCP.',
-        },
-        {
-          term: 'El equipo.',
-          text: 'Backlog, especificaciones, planes de prueba, revisión de código y versiones, junto a líderes de equipo, desarrolladores y QA.',
         },
       ],
     },

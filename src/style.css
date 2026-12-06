@@ -188,6 +188,13 @@ h2 {
 strong {
   font-weight: 700;
 }
+.body .intro {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
 
 .spec div {
   display: grid;

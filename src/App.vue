@@ -57,6 +57,7 @@ const steps = computed(() => [...t.value.career.rows].reverse())
       <section aria-labelledby="work">
         <h2 id="work">{{ t.work.title }}</h2>
         <div class="body">
+          <p class="intro">{{ t.work.intro }}</p>
           <p v-for="item in t.work.items" :key="item.term"><strong>{{ item.term }}</strong> {{ item.text }}</p>
         </div>
       </section>
