@@ -35,7 +35,7 @@ const steps = computed(() => [...t.value.career.rows].reverse())
 
       <div class="title">
         <h1>Carlos J. <span>Infante Ramos</span></h1>
-        <div class="photo"><img src="/img/profile.jpg" :alt="t.photoAlt" width="160" height="160" /></div>
+        <div class="photo"><img src="/img/profile.jpg" :alt="t.photoAlt" width="400" height="400" /></div>
       </div>
       <p class="role">{{ t.role }}</p>
       <p class="facts">{{ t.place }}. {{ t.since }}.</p>
