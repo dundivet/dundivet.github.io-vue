@@ -6,59 +6,73 @@ import { useLocale } from './useLocale.js'
 const { locale, supported } = useLocale()
 const t = computed(() => content[locale.value])
 const year = new Date().getFullYear()
+const tools = computed(() => t.value.tools.rows.map(([label, list]) => [label, list.split(', ')]))
 </script>
 
 <template>
   <a class="skip" href="#main">{{ t.skip }}</a>
 
-  <div class="sheet">
-    <nav class="lang" aria-label="Language / Idioma">
-      <template v-for="(code, index) in supported" :key="code">
-        <span v-if="index" aria-hidden="true">/</span>
-        <button type="button" :aria-pressed="locale === code" :lang="code" @click="locale = code">
-          {{ content[code].langName }}
-        </button>
-      </template>
-    </nav>
-
-    <header class="title-page">
-      <div class="frame">
-        <img class="portrait" src="/img/profile.jpg" :alt="t.photoAlt" width="132" height="168" />
-        <h1>Carlos J. <span>Infante Ramos</span></h1>
-        <div class="ornament" aria-hidden="true"><i></i></div>
-        <p class="role">{{ t.role }}</p>
-        <p class="place">{{ t.place }}</p>
-        <p class="since">{{ t.since }}</p>
+  <header class="desk">
+    <div class="monitor">
+      <div class="screen">
+        <img class="portrait" src="/img/profile.jpg" :alt="t.photoAlt" width="150" height="150" />
+        <p class="line dim" aria-hidden="true">dundivet.github.io</p>
+        <p class="line dim" aria-hidden="true">&gt; whoami</p>
+        <h1>Carlos J. Infante Ramos</h1>
+        <p class="line role">{{ t.role }}</p>
+        <p class="line">{{ t.place }}</p>
+        <p class="line dim">{{ t.since }}</p>
+        <p class="line prompt" aria-hidden="true">{{ t.screen.ready }} &gt; <span class="cursor"></span></p>
       </div>
-    </header>
+      <div class="panel">
+        <span class="badge">dundivet</span>
+        <div class="switches" role="group" :aria-label="t.screen.language">
+          <button
+            v-for="code in supported"
+            :key="code"
+            type="button"
+            :aria-pressed="locale === code"
+            :title="content[code].langName"
+            :lang="code"
+            @click="locale = code"
+          >
+            <i aria-hidden="true"></i>{{ code.toUpperCase() }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-    <main id="main">
-      <section class="letter" aria-labelledby="hello">
-        <h2 id="hello">{{ t.letter.greeting }}</h2>
-        <p v-for="paragraph in t.letter.paragraphs" :key="paragraph">{{ paragraph }}</p>
-        <p class="signature">{{ t.letter.signature }}</p>
-      </section>
+  <main id="main">
+    <section class="column" aria-labelledby="hello">
+      <h2 id="hello">{{ t.letter.greeting }}</h2>
+      <p v-for="paragraph in t.letter.paragraphs" :key="paragraph">{{ paragraph }}</p>
+    </section>
 
-      <section aria-labelledby="work">
-        <h2 id="work">{{ t.work.title }}</h2>
-        <p v-for="item in t.work.items" :key="item.term" class="entry">
-          <strong>{{ item.term }}</strong> {{ item.text }}
-        </p>
-      </section>
+    <section class="column" aria-labelledby="work">
+      <h2 id="work">{{ t.work.title }}</h2>
+      <p v-for="item in t.work.items" :key="item.term" class="entry">
+        <strong>{{ item.term }}</strong> {{ item.text }}
+      </p>
+    </section>
 
-      <section aria-labelledby="tools">
-        <h2 id="tools">{{ t.tools.title }}</h2>
-        <dl class="bench">
-          <div v-for="row in t.tools.rows" :key="row[0]">
-            <dt>{{ row[0] }}</dt>
-            <dd>{{ row[1] }}</dd>
-          </div>
-        </dl>
-      </section>
+    <section class="column" aria-labelledby="tools">
+      <h2 id="tools">{{ t.tools.title }}</h2>
+      <dl class="keys">
+        <div v-for="[label, list] in tools" :key="label">
+          <dt>{{ label }}</dt>
+          <dd>
+            <kbd v-for="tool in list" :key="tool">{{ tool }}</kbd>
+          </dd>
+        </div>
+      </dl>
+    </section>
 
-      <section class="wide" aria-labelledby="career">
-        <h2 id="career">{{ t.career.title }}</h2>
-        <table class="ledger">
+    <section class="printout-wrap" aria-labelledby="career">
+      <h2 id="career" class="column">{{ t.career.title }}</h2>
+      <div class="printout">
+        <table>
           <thead>
             <tr>
               <th v-for="column in t.career.columns" :key="column" scope="col">{{ column }}</th>
@@ -72,30 +86,29 @@ const year = new Date().getFullYear()
             </tr>
           </tbody>
         </table>
-      </section>
+      </div>
+    </section>
 
-      <section aria-labelledby="studies">
-        <h2 id="studies">{{ t.studies.title }}</h2>
-        <p v-for="line in t.studies.lines" :key="line" class="entry">{{ line }}</p>
-      </section>
+    <section class="column" aria-labelledby="studies">
+      <h2 id="studies">{{ t.studies.title }}</h2>
+      <p v-for="line in t.studies.lines" :key="line" class="entry">{{ line }}</p>
+    </section>
+  </main>
 
-      <section class="contact" aria-labelledby="contact">
-        <div class="ornament" aria-hidden="true"><i></i></div>
-        <h2 id="contact">{{ t.contact.title }}</h2>
-        <p>{{ t.contact.text }}</p>
-        <p class="mail"><a :href="`mailto:${links.email}`">{{ links.email }}</a></p>
-        <p class="elsewhere">
-          {{ t.contact.elsewhere }}:
-          <a :href="links.linkedin" rel="me noopener">LinkedIn</a>,
-          <a :href="links.github" rel="me noopener">GitHub</a>,
-          <a :href="links.codersrank" rel="me noopener">CodersRank</a>.
-        </p>
-      </section>
-    </main>
-
-    <footer class="colophon">
-      <p>{{ t.colophon }}</p>
-      <p>Carlos J. Infante Ramos, {{ year }}.</p>
-    </footer>
-  </div>
+  <footer class="contact" aria-labelledby="contact">
+    <div class="terminal">
+      <h2 id="contact">{{ t.contact.title }}</h2>
+      <p class="line dim">{{ t.contact.text }}</p>
+      <p class="line mail">
+        <span aria-hidden="true">&gt; mail </span><a :href="`mailto:${links.email}`">{{ links.email }}</a>
+      </p>
+      <p class="line">
+        {{ t.contact.elsewhere }}:
+        <a :href="links.linkedin" rel="me noopener">LinkedIn</a>,
+        <a :href="links.github" rel="me noopener">GitHub</a>,
+        <a :href="links.codersrank" rel="me noopener">CodersRank</a>
+      </p>
+    </div>
+    <p class="colophon">Carlos J. Infante Ramos, {{ year }}. {{ t.colophon }}</p>
+  </footer>
 </template>

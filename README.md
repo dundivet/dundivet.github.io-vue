@@ -2,7 +2,7 @@
 
 Source of my personal site, published at https://dundivet.github.io/.
 
-Built with Vue 3 and Vite. English and Spanish. Set in Libre Caslon.
+Built with Vue 3 and Vite. English and Spanish.
 
 ## Develop
 

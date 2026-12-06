@@ -55,7 +55,7 @@ export const content = {
       ],
     },
     tools: {
-      title: 'Tools on the bench',
+      title: 'Tools on the desk',
       rows: [
         ['Most days', 'PHP, Symfony, JavaScript'],
         ['Often', 'Node.js, Fastify, Vue, Python, Flask'],
@@ -89,7 +89,8 @@ export const content = {
       text: 'Email is the surest way to find me.',
       elsewhere: 'Elsewhere',
     },
-    colophon: 'Set in Libre Caslon and built with Vue 3 and Vite.',
+    colophon: 'Built with Vue 3 and Vite. Set in VT323, Michroma and IBM Plex.',
+    screen: { ready: 'Ready.', language: 'Language' },
   },
 
   es: {
@@ -173,6 +174,7 @@ export const content = {
       text: 'El correo es la forma más segura de encontrarme.',
       elsewhere: 'También en',
     },
-    colophon: 'Compuesto en Libre Caslon y hecho con Vue 3 y Vite.',
+    colophon: 'Hecho con Vue 3 y Vite. Compuesto en VT323, Michroma e IBM Plex.',
+    screen: { ready: 'Listo.', language: 'Idioma' },
   },
 }
