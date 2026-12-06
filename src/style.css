@@ -7,7 +7,7 @@
   --red: #c8372d;
   --manila: #e8dcbb;
   --manila-edge: #bfae7c;
-  --manila-print: #9a8a57;
+  --manila-print: #ac9e6e;
 
   --sans: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
@@ -173,15 +173,22 @@ h1 span {
 }
 
 .deck {
-  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 25rem) minmax(0, 24rem);
+  align-items: end;
+  gap: 1rem 1.75rem;
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
 }
 .deck figcaption {
-  max-width: 44rem;
-  margin-top: 1rem;
   font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.55;
   color: var(--ink-soft);
+}
+@media (max-width: 52rem) {
+  .deck {
+    grid-template-columns: minmax(0, 25rem);
+  }
 }
 
 /* Sections, laid out like a technical manual: heading in the margin. */

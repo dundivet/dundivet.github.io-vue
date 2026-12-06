@@ -54,7 +54,7 @@ const columns = computed(() => punchCard(props.text))
 .print {
   grid-row: 1;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--ink-soft);
 }
 .cell {
   color: var(--manila-print);
