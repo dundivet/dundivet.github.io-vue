@@ -100,17 +100,19 @@ a:hover {
 }
 
 .title {
+  /* The name sets the scale; the photo mount is sized from it. */
+  --name: clamp(2.5rem, 9.2vw, 7rem);
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.25rem;
   padding-top: clamp(2rem, 6vw, 4.5rem);
 }
 h1 {
   margin: 0;
   font-weight: 800;
   font-stretch: 125%;
-  font-size: clamp(2.5rem, 9.2vw, 7rem);
+  font-size: var(--name);
   line-height: 0.9;
   letter-spacing: -0.035em;
 }
@@ -118,20 +120,45 @@ h1 span {
   display: block;
   color: var(--blue);
 }
-/* One-colour print of the portrait: blue ink on white. */
-.photo {
+/* The portrait, mounted in manila card like the film window of an aperture card. */
+.mount {
   flex: none;
-  width: clamp(4.75rem, 13vw, 10rem);
-  aspect-ratio: 1;
-  background: var(--blue);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: calc(var(--name) * 2.62);
+  height: calc(var(--name) * 2.62);
+  margin: calc(var(--name) * 0.04) 0 0;
+  padding: calc(var(--name) * 0.14);
+  padding-bottom: calc(var(--name) * 0.1);
+  background: var(--manila);
+  border: 1px solid var(--manila-edge);
+  clip-path: polygon(13% 0, 100% 0, 100% 100%, 0 100%, 0 13%);
 }
-.photo img {
+.mount img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.25) brightness(1.05);
-  mix-blend-mode: screen;
+  border: 1px solid var(--ink);
+}
+.mount figcaption {
+  margin-top: calc(var(--name) * 0.09);
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: calc(var(--name) * 0.088);
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+}
+@media (max-width: 44rem) {
+  .mount {
+    padding-bottom: calc(var(--name) * 0.14);
+  }
+  .mount figcaption {
+    display: none;
+  }
 }
 .role {
   margin: 1.5rem 0 0;
