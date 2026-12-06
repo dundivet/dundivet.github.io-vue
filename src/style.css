@@ -73,9 +73,32 @@ a:hover {
   border-bottom: 2px solid var(--ink);
 }
 .mark {
+  margin-right: auto;
   font-family: var(--mono);
   font-weight: 600;
   font-size: 0.9375rem;
+}
+.cv-link {
+  margin-right: 0.75rem;
+  padding: 0.2rem 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--blue);
+  border: 1.5px solid var(--blue);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cv-link span {
+  margin-left: 0.35rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid #ffffff73;
+  font-weight: 400;
+}
+.cv-link:hover {
+  background: var(--ink);
+  border-color: var(--ink);
 }
 .lang {
   display: flex;
@@ -348,5 +371,20 @@ strong {
   .spec div {
     grid-template-columns: 1fr;
     gap: 0.1rem;
+  }
+}
+
+/* Printing the page gives the one-page CV instead of the web layout. */
+@media print {
+  @page {
+    size: letter;
+    margin: 10mm 12mm;
+  }
+  body {
+    background: #fff;
+  }
+  .page,
+  .skip {
+    display: none;
   }
 }

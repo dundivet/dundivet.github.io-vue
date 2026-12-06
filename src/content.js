@@ -5,6 +5,7 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/dundivet/',
   github: 'https://github.com/dundivet',
   codersrank: 'https://profile.codersrank.io/user/dundivet',
+  site: 'https://dundivet.github.io/',
 }
 
 export const content = {
@@ -100,6 +101,12 @@ export const content = {
     },
     colophon: 'Built with Vue 3 and Vite. Set in Archivo and IBM Plex Mono.',
     language: 'Language',
+    cv: {
+      button: 'Download CV',
+      hint: 'PDF, one page',
+      file: '/cv/carlos-j-infante-ramos-cv-en.pdf',
+      profile: 'Profile',
+    },
     card: {
       text: 'CARLOS J. INFANTE RAMOS  TECH LEAD & SOFTWARE ENGINEER',
       caption: 'The holes are not decoration. They spell my name and my trade in Hollerith code, the way an 80-column card would.',
@@ -200,6 +207,12 @@ export const content = {
     },
     colophon: 'Hecho con Vue 3 y Vite. Compuesto en Archivo e IBM Plex Mono.',
     language: 'Idioma',
+    cv: {
+      button: 'Descargar CV',
+      hint: 'PDF, una página',
+      file: '/cv/carlos-j-infante-ramos-cv-es.pdf',
+      profile: 'Perfil',
+    },
     card: {
       text: 'CARLOS J. INFANTE RAMOS  TECH LEAD E INGENIERO DE SOFTWARE',
       caption: 'Los agujeros no son adorno. Deletrean mi nombre y mi oficio en código Hollerith, como lo haría una tarjeta de 80 columnas.',

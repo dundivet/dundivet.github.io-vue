@@ -17,10 +17,21 @@ Requires Node 20.19+ or 22.12+.
 
 All copy lives in `src/content.js`, once per language. Links are at the top of the same file.
 
+## The CV
+
+The "Download CV" button serves a one-page PDF per language from `public/cv/`. The PDFs are rendered from the page's own print layout (`src/components/CvSheet.vue`), so they carry the same content as the site. Regenerate them after changing the copy:
+
+```bash
+npx playwright install chromium   # once
+npm run cv
+```
+
+The script fails if a CV no longer fits on one page.
+
 ## Publish
 
 ```bash
-npm run build
+npm run cv
 ```
 
 Copy the contents of `dist/` to the root of the `dundivet/dundivet.github.io` repository and push to `master`.

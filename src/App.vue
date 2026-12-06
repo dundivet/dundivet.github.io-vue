@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { content, links } from './content.js'
 import { useLocale } from './useLocale.js'
 import PunchCard from './components/PunchCard.vue'
+import CvSheet from './components/CvSheet.vue'
 
 const { locale, supported } = useLocale()
 const t = computed(() => content[locale.value])
@@ -18,6 +19,7 @@ const steps = computed(() => [...t.value.career.rows].reverse())
     <header class="masthead">
       <div class="bar">
         <span class="mark">dundivet</span>
+        <a class="cv-link" :href="t.cv.file" download :title="t.cv.hint">{{ t.cv.button }} <span>PDF</span></a>
         <div class="lang" role="group" :aria-label="t.language">
           <button
             v-for="code in supported"
@@ -115,4 +117,7 @@ const steps = computed(() => [...t.value.career.rows].reverse())
       <p>Carlos J. Infante Ramos, {{ year }}. {{ t.colophon }}</p>
     </footer>
   </div>
+
+  <!-- Hidden on screen. This is what prints, and what the CV PDFs are made from. -->
+  <CvSheet :t="t" :links="links" />
 </template>
