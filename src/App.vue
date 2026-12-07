@@ -1,15 +1,34 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref } from 'vue'
 import { content, links } from './content.js'
-import { useLocale } from './useLocale.js'
-import PunchCard from './components/PunchCard.vue'
-import CvSheet from './components/CvSheet.vue'
+import { SUPPORTED, pathFor, rememberLocale } from './locale.js'
 
-const { locale, supported } = useLocale()
-const t = computed(() => content[locale.value])
+const props = defineProps({
+  locale: { type: String, required: true },
+})
+
+const t = computed(() => content[props.locale])
 const year = new Date().getFullYear()
 // The content lists jobs newest first; a flowchart reads from the start.
 const steps = computed(() => [...t.value.career.rows].reverse())
+
+// The punch card is a picture: about a thousand elements and nothing to click.
+// It arrives drawn in the prerendered HTML, so the browser is told never to
+// hydrate it, and its code is not even downloaded for the page.
+const PunchCard = defineAsyncComponent({
+  loader: () => import('./components/PunchCard.vue'),
+  hydrate: () => {},
+})
+
+// The CV sheet only matters when printing. It stays out of the prerendered
+// HTML (it would repeat the page's text) and loads a moment after the page
+// is up, when it no longer competes with it.
+const CvSheet = defineAsyncComponent(() => import('./components/CvSheet.vue'))
+const showCv = ref(false)
+onMounted(() => {
+  const whenIdle = window.requestIdleCallback || ((run) => setTimeout(run, 1))
+  setTimeout(() => whenIdle(() => (showCv.value = true)), 2000)
+})
 </script>
 
 <template>
@@ -20,25 +39,34 @@ const steps = computed(() => [...t.value.career.rows].reverse())
       <div class="bar">
         <span class="mark">dundivet</span>
         <a class="cv-link" :href="t.cv.file" download :title="t.cv.hint">{{ t.cv.button }} <span>PDF</span></a>
-        <div class="lang" role="group" :aria-label="t.language">
-          <button
-            v-for="code in supported"
+        <nav class="lang" :aria-label="t.language">
+          <a
+            v-for="code in SUPPORTED"
             :key="code"
-            type="button"
-            :aria-pressed="locale === code"
+            :href="pathFor(code)"
+            :aria-current="locale === code ? 'page' : undefined"
             :title="content[code].langName"
             :lang="code"
-            @click="locale = code"
+            :hreflang="code"
+            @click="rememberLocale(code)"
           >
             {{ code.toUpperCase() }}
-          </button>
-        </div>
+          </a>
+        </nav>
       </div>
 
       <div class="title">
         <h1>Carlos J. <span>Infante</span> <span>Ramos</span></h1>
         <figure class="mount">
-          <img src="/img/profile.jpg" :alt="t.photoAlt" width="400" height="400" />
+          <img
+            src="/img/profile.jpg"
+            srcset="/img/profile-200.webp 200w, /img/profile-400.webp 400w"
+            sizes="(min-width: 76rem) 262px, 22vw"
+            :alt="t.photoAlt"
+            width="400"
+            height="400"
+            fetchpriority="high"
+          />
           <figcaption aria-hidden="true">Carlos J. Infante Ramos</figcaption>
         </figure>
       </div>
@@ -119,5 +147,5 @@ const steps = computed(() => [...t.value.career.rows].reverse())
   </div>
 
   <!-- Hidden on screen. This is what prints, and what the CV PDFs are made from. -->
-  <CvSheet :t="t" :links="links" />
+  <CvSheet v-if="showCv" :t="t" :links="links" />
 </template>

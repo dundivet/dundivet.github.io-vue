@@ -8,9 +8,27 @@ export const links = {
   site: 'https://dundivet.github.io/',
 }
 
+// Facts about the person that do not change with the language. They feed the
+// structured data that scripts/prerender.mjs writes into each page.
+export const person = {
+  name: 'Carlos J. Infante Ramos',
+  handle: 'dundivet',
+  locality: 'Sancti Spíritus',
+  country: 'CU',
+  university: 'Universidad de las Ciencias Informáticas',
+  languages: ['es', 'en'],
+}
+
 export const content = {
   en: {
     langName: 'English',
+    seo: {
+      title: 'Carlos J. Infante Ramos · Tech Lead & software engineer',
+      description:
+        'Carlos J. Infante Ramos, Tech Lead & software engineer. PHP/Symfony, Node.js, Python. Legacy modernization, CI/CD, observability, AI-assisted development.',
+      ogLocale: 'en_US',
+      knowsAbout: ['PHP', 'Symfony', 'Node.js', 'Python', 'Legacy modernization', 'CI/CD', 'Observability', 'AI-assisted development'],
+    },
     skip: 'Skip to content',
     role: 'Tech Lead & software engineer',
     place: 'Sancti Spíritus, Cuba',
@@ -117,6 +135,13 @@ export const content = {
 
   es: {
     langName: 'Español',
+    seo: {
+      title: 'Carlos J. Infante Ramos · Tech Lead e ingeniero de software',
+      description:
+        'Carlos J. Infante Ramos, Tech Lead e ingeniero de software. PHP/Symfony, Node.js, Python. Modernización de sistemas heredados, CI/CD, observabilidad e IA.',
+      ogLocale: 'es_ES',
+      knowsAbout: ['PHP', 'Symfony', 'Node.js', 'Python', 'Modernización de sistemas heredados', 'CI/CD', 'Observabilidad', 'Desarrollo asistido por IA'],
+    },
     skip: 'Saltar al contenido',
     role: 'Tech Lead e ingeniero de software',
     place: 'Sancti Spíritus, Cuba',

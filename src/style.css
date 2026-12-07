@@ -104,20 +104,19 @@ a:hover {
   display: flex;
   border: 1.5px solid var(--ink);
 }
-.lang button {
+.lang a {
   padding: 0.2rem 0.65rem;
   font-family: var(--mono);
   font-size: 0.8125rem;
   font-weight: 600;
+  line-height: 1.6;
   color: var(--ink);
-  background: none;
-  border: 0;
-  cursor: pointer;
+  text-decoration: none;
 }
-.lang button + button {
+.lang a + a {
   border-left: 1.5px solid var(--ink);
 }
-.lang button[aria-pressed='true'] {
+.lang a[aria-current] {
   background: var(--ink);
   color: var(--page);
 }

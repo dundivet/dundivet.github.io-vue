@@ -4,13 +4,16 @@
 //
 //   npm run cv
 //
+// It builds the site first, so the PDFs it leaves in public/cv are picked up
+// by the next `npm run build`.
+//
 // Needs a Chromium for Playwright: `npx playwright install chromium`.
 // Set CHROMIUM_PATH to use a browser that is already installed.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { preview } from 'vite'
 import { chromium } from 'playwright'
+import { SUPPORTED as LOCALES, pathFor } from '../src/locale.js'
 
-const LOCALES = ['en', 'es']
 const OUT_DIRS = ['public/cv', 'dist/cv']
 const fileName = (locale) => `carlos-j-infante-ramos-cv-${locale}.pdf`
 
@@ -21,10 +24,14 @@ let failed = false
 try {
   for (const locale of LOCALES) {
     const context = await browser.newContext()
-    await context.addInitScript((value) => localStorage.setItem('dundivet.locale', value), locale)
     const page = await context.newPage()
-    await page.goto('http://localhost:4179/', { waitUntil: 'networkidle' })
-    await page.evaluate(() => document.fonts.ready)
+    await page.goto(`http://localhost:4179${pathFor(locale)}`, { waitUntil: 'networkidle' })
+    // The CV sheet is loaded once the page is idle; wait for it and its photo.
+    await page.waitForSelector('.cv', { state: 'attached' })
+    await page.evaluate(async () => {
+      await Promise.all([...document.images].map((image) => image.decode().catch(() => {})))
+      await document.fonts.ready
+    })
     const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true })
     await context.close()
 

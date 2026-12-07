@@ -13,16 +13,12 @@ const columns = computed(() => punchCard(props.text))
 <template>
   <div class="card" role="img" :aria-label="label">
     <div class="grid" aria-hidden="true">
-      <template v-for="(column, x) in columns" :key="x">
-        <span class="print" :style="{ gridColumn: x + 1 }">{{ column.char }}</span>
-        <span
-          v-for="(row, y) in ROWS"
-          :key="row"
-          class="cell"
-          :class="{ punched: column.rows.includes(row) }"
-          :style="{ gridColumn: x + 1, gridRow: y + 2 }"
-        >{{ y > 1 ? row : '' }}</span>
-      </template>
+      <div v-for="(column, x) in columns" :key="x" class="column">
+        <span class="print">{{ column.char }}</span>
+        <span v-for="(row, y) in ROWS" :key="row" :class="{ punched: column.rows.includes(row) }">{{
+          y > 1 ? row : ''
+        }}</span>
+      </div>
     </div>
   </div>
 </template>
@@ -39,25 +35,25 @@ const columns = computed(() => punchCard(props.text))
 .grid {
   display: grid;
   grid-template-columns: repeat(80, 1fr);
-  grid-template-rows: 1.25fr repeat(12, 1fr);
   height: 100%;
   padding: 2.2cqw 2.4cqw 2.4cqw;
   font-family: var(--mono);
   font-size: 0.82cqw;
   line-height: 1;
 }
-.print,
-.cell {
+/* One element per card column: the printed character, then the twelve rows. */
+.column {
+  display: grid;
+  grid-template-rows: 1.25fr repeat(12, 1fr);
+  color: var(--manila-print);
+}
+.column span {
   display: grid;
   place-items: center;
 }
-.print {
-  grid-row: 1;
+.column .print {
   font-weight: 600;
   color: var(--ink-soft);
-}
-.cell {
-  color: var(--manila-print);
 }
 .punched {
   margin: 6% 16%;
